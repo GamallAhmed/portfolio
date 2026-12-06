@@ -1,0 +1,48 @@
+<footer class="relative border-t border-line pt-16 pb-8 overflow-hidden">
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[640px] h-[220px] bg-accent/10 blur-[110px] rounded-full pointer-events-none"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10 mb-12 text-center md:text-left">
+
+      <div class="flex flex-col items-center md:items-start">
+        <a href="#hero" class="text-2xl font-bold font-mono text-fg tracking-tighter mb-4">
+          <span class="text-accent">&lt;</span>Gamal<span class="text-accent-2">.</span><span class="text-accent">/&gt;</span>
+        </a>
+        <p class="text-sm leading-relaxed max-w-xs">
+          Software Engineer &amp; Front-End Instructor. Building clean web experiences and AI automations.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center md:items-start">
+        <h4 class="text-fg font-semibold mb-4 text-sm tracking-wider uppercase">Navigation</h4>
+        <ul class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
+          @for (link of links; track link.id) {
+            <li><a [href]="'#' + link.id" class="hover:text-accent transition-colors">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-center md:items-start">
+        <h4 class="text-fg font-semibold mb-4 text-sm tracking-wider uppercase">Connect</h4>
+        <div class="flex gap-3">
+          @for (s of socials; track s.label) {
+            <a [href]="s.url" [attr.aria-label]="s.label" class="icon-btn !w-10 !h-10"
+               [attr.target]="s.url.startsWith('http') ? '_blank' : null" rel="noopener noreferrer">
+              <i [class]="s.icon"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-line-strong to-transparent mb-6"></div>
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+      <p class="text-subtle">&copy; {{ currentYear }} {{ profile.firstName }} {{ profile.lastName }}. All rights reserved.</p>
+      <p class="text-subtle flex items-center gap-1.5">
+        Built with <i class="fa-brands fa-angular text-[#dd0031]"></i> Angular &amp;
+        <i class="fa-solid fa-wind text-accent"></i> Tailwind
+      </p>
+    </div>
+  </div>
+</footer>

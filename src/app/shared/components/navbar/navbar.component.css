@@ -1,0 +1,7 @@
+.nav-scrolled {
+  background-color: color-mix(in oklab, var(--bg) 75%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.5);
+}

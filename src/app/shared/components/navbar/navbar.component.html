@@ -1,0 +1,91 @@
+<!-- Scroll progress -->
+<div class="fixed top-0 left-0 h-[3px] z-[60] bg-gradient-brand transition-[width] duration-150 ease-out"
+     [style.width.%]="progress()"></div>
+
+<nav
+  class="fixed top-0 left-0 w-full z-50 transition-all duration-500"
+  [class.nav-scrolled]="scrolled() || menuOpen()"
+>
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center transition-all duration-500"
+       [class.py-5]="!scrolled()" [class.py-3]="scrolled()">
+
+    <!-- Logo -->
+    <a href="#hero" class="group flex items-center" (click)="closeMenu()">
+      <span class="text-xl md:text-2xl font-bold text-fg tracking-tighter font-mono transition-all duration-300 group-hover:text-accent">
+        <span class="text-accent">&lt;</span>Gamal<span class="text-accent-2">.</span><span class="text-accent">/&gt;</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-1 p-1 rounded-full border border-line bg-surface/60 backdrop-blur-xl list-none m-0">
+      @for (link of links; track link.id) {
+        <li>
+          <a
+            [href]="'#' + link.id"
+            class="relative block px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 hover:text-fg"
+            [class.text-fg]="activeId() === link.id"
+            [class.bg-surface-2]="activeId() === link.id"
+            [class.text-muted]="activeId() !== link.id"
+          >
+            {{ link.label }}
+            @if (activeId() === link.id) {
+              <span class="absolute left-1/2 -translate-x-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-accent"></span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <button (click)="toggleTheme()" class="icon-btn !w-10 !h-10" aria-label="Toggle theme"
+              [attr.title]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (themeService.isDarkMode()) {
+          <i class="fa-solid fa-sun"></i>
+        } @else {
+          <i class="fa-solid fa-moon"></i>
+        }
+      </button>
+
+      <a [href]="resumeUrl" target="_blank" rel="noopener noreferrer"
+         class="hidden md:inline-flex btn btn-primary !py-2.5 !px-5 !text-sm">
+        <i class="fa-solid fa-download text-xs"></i> Resume
+      </a>
+
+      <!-- Mobile menu button -->
+      <button (click)="toggleMenu()" class="md:hidden icon-btn !w-10 !h-10"
+              [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
+        <i class="fa-solid" [class.fa-bars]="!menuOpen()" [class.fa-xmark]="menuOpen()"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (menuOpen()) {
+    <div class="md:hidden border-t border-line px-6 pb-6 pt-2 animate-fade-up">
+      <ul class="flex flex-col gap-1 list-none m-0 p-0">
+        @for (link of links; track link.id; let i = $index) {
+          <li>
+            <a [href]="'#' + link.id" (click)="closeMenu()"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors"
+               [class.bg-surface-2]="activeId() === link.id"
+               [class.text-fg]="activeId() === link.id"
+               [class.text-muted]="activeId() !== link.id">
+              <span class="font-mono text-xs text-accent">0{{ i + 1 }}</span> {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a [href]="resumeUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full mt-4">
+        <i class="fa-solid fa-download text-xs"></i> Download Resume
+      </a>
+    </div>
+  }
+</nav>
+
+<!-- Back to top -->
+<a href="#hero" aria-label="Back to top"
+   class="fixed bottom-6 right-6 z-40 icon-btn !w-12 !h-12 !bg-surface shadow-lg transition-all duration-500"
+   [class.opacity-0]="!scrolled()" [class.pointer-events-none]="!scrolled()" [class.translate-y-4]="!scrolled()">
+  <i class="fa-solid fa-arrow-up"></i>
+</a>

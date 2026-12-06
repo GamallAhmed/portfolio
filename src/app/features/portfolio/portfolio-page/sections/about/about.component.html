@@ -1,0 +1,88 @@
+<section class="py-28 px-6 relative" id="about">
+  <div class="max-w-6xl mx-auto">
+    <app-section-heading index="01" eyebrow="about me" title="Who" highlight="I Am" />
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-14 items-center">
+      <!-- Photo -->
+      <div appReveal class="relative w-full max-w-sm mx-auto group">
+        <div
+          class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-accent/40 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"
+        ></div>
+        <div
+          class="absolute -inset-4 bg-gradient-brand rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition duration-500"
+        ></div>
+        <div
+          class="relative rounded-3xl overflow-hidden border border-line bg-surface aspect-square"
+        >
+          <img
+            src="images/my-image2.jpg"
+            alt="Gamal Ahmed"
+            loading="lazy"
+            class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition duration-700"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-bg/60 to-transparent pointer-events-none"
+          ></div>
+        </div>
+
+        <!-- Floating experience badge -->
+        <div
+          class="absolute -bottom-6 -left-4 md:-left-8 card !rounded-2xl px-5 py-4 flex items-center gap-3 shadow-xl"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-gradient-brand flex items-center justify-center text-white"
+          >
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <div class="text-2xl font-bold font-display text-fg leading-none">
+              {{ profile.yearsTeaching }}+
+            </div>
+            <div class="text-xs text-muted mt-1">Years of teaching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div>
+        <div class="space-y-5 text-lg leading-relaxed">
+          <p appReveal>
+            I'm a <strong class="text-fg font-semibold">Software Engineer</strong> with hands-on
+            experience in Front-End Development and over {{ profile.yearsTeaching }} years as a
+            <strong class="text-fg font-semibold">Technical Instructor</strong>.
+          </p>
+          <p appReveal [revealDelay]="100">
+            I specialize in building responsive web applications using
+            <strong class="text-accent font-semibold">Angular</strong> and
+            <strong class="text-accent font-semibold">Tailwind CSS</strong>. I also have a strong
+            passion for <strong class="text-accent-2 font-semibold">AI Automation</strong> —
+            building workflows with n8n and integrating AI Agents into real business solutions.
+          </p>
+          <p appReveal [revealDelay]="200">
+            I love turning complex problems into simple, beautiful and intuitive interfaces — and
+            helping others learn to do the same.
+          </p>
+        </div>
+
+        <!-- Highlights -->
+        <div class="grid sm:grid-cols-2 gap-4 mt-10">
+          @for (h of highlights; track h.title; let i = $index) {
+            <div
+              appReveal
+              [revealDelay]="300 + i * 100"
+              class="card p-5 hover:-translate-y-1 hover:border-accent/40 group"
+            >
+              <div
+                class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-4 group-hover:bg-gradient-brand group-hover:text-white transition-all duration-300"
+              >
+                <i [class]="h.icon"></i>
+              </div>
+              <div class="text-fg font-semibold text-sm">{{ h.title }}</div>
+              <div class="text-subtle text-xs mt-1">{{ h.subtitle }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

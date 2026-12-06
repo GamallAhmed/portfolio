@@ -1,0 +1,102 @@
+<section class="relative min-h-screen flex items-center px-6 pt-28 pb-20 overflow-hidden" id="hero">
+
+  <!-- Background: dotted grid + floating color orbs -->
+  <div class="absolute inset-0 bg-grid pointer-events-none"></div>
+  <div class="absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-accent/15 blur-[120px] animate-float pointer-events-none"></div>
+  <div class="absolute top-1/3 -right-40 w-[34rem] h-[34rem] rounded-full bg-accent-2/15 blur-[130px] animate-float-slow pointer-events-none"></div>
+  <div class="absolute -bottom-40 left-1/3 w-[26rem] h-[26rem] rounded-full bg-accent-3/10 blur-[120px] animate-float pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto w-full grid lg:grid-cols-[1.25fr_1fr] gap-16 items-center">
+
+    <!-- Text -->
+    <div class="text-center lg:text-left">
+      <div class="hero-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-line bg-surface/70 backdrop-blur text-sm text-muted">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        </span>
+        Available for new opportunities
+      </div>
+
+      <h1 class="name-text mt-6 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[1.05]">
+        <span class="inline-block">Hi, I'm {{ profile.firstName }}</span><br />
+        <span class="inline-block text-gradient pb-2">{{ profile.lastName }}</span>
+      </h1>
+
+      <p class="hero-role mt-5 font-mono text-lg md:text-xl text-fg h-8">
+        <span class="text-accent">&gt;</span> {{ typed() }}<span class="caret">|</span>
+      </p>
+
+      <p class="description mt-6 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+        Software Engineer &amp; Front-End Instructor. I build fast, polished web experiences with
+        <span class="text-fg font-medium">Angular</span> &amp; <span class="text-fg font-medium">TypeScript</span>,
+        automate workflows with AI — and train the next generation of developers.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mt-10">
+        <a href="#projects" class="hero-btn btn btn-primary">
+          View My Work <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+        <a href="#contact" class="hero-btn btn btn-ghost">
+          <i class="fa-regular fa-paper-plane text-sm"></i> Let's Talk
+        </a>
+        <div class="hero-btn flex justify-center gap-3 sm:ml-2">
+          @for (s of socials; track s.label) {
+            <a [href]="s.url" [attr.aria-label]="s.label" [attr.title]="s.label" class="icon-btn"
+               [attr.target]="s.url.startsWith('http') ? '_blank' : null" rel="noopener noreferrer">
+              <i [class]="s.icon"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-14 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+        @for (stat of stats; track stat.label) {
+          <div class="hero-stat text-center lg:text-left">
+            <div class="text-3xl md:text-4xl font-bold font-display text-gradient">{{ stat.value }}</div>
+            <div class="mt-1 text-xs md:text-sm text-subtle">{{ stat.label }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Visual -->
+    <div class="hero-visual relative mx-auto w-72 sm:w-80 lg:w-full max-w-sm">
+      <div class="absolute -inset-6 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-3xl"></div>
+      <div class="avatar-ring relative rounded-[2rem] p-[2px]">
+        <div class="relative rounded-[calc(2rem-2px)] overflow-hidden bg-surface aspect-[4/5]">
+          <img src="images/my-image.jpeg" alt="Gamal Ahmed" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl px-4 py-3 bg-surface/80 backdrop-blur-md border border-line">
+            <div>
+              <div class="text-sm font-semibold text-fg">{{ profile.firstName }} {{ profile.lastName }}</div>
+              <div class="text-xs text-muted">Software Engineer</div>
+            </div>
+            <i class="fa-solid fa-code text-accent"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating tech badges -->
+      <div class="tech-badge -left-6 top-10" style="animation-delay: 0s">
+        <i class="fa-brands fa-angular text-[#dd0031]"></i> Angular
+      </div>
+      <div class="tech-badge -right-6 top-1/3" style="animation-delay: 1.2s">
+        <i class="fa-solid fa-code text-[#3178c6]"></i> TypeScript
+      </div>
+      <div class="tech-badge -left-8 bottom-24" style="animation-delay: 2.4s">
+        <i class="fa-solid fa-robot text-emerald-400"></i> AI Agents
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <a href="#about" aria-label="Scroll to about"
+     class="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-subtle hover:text-accent transition-colors">
+    <span class="w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2">
+      <span class="w-1 h-2 rounded-full bg-current" style="animation: scroll-dot 1.6s ease-in-out infinite"></span>
+    </span>
+    <span class="text-[10px] tracking-[0.3em] uppercase font-mono">Scroll</span>
+  </a>
+</section>

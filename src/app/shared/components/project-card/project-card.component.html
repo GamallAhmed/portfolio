@@ -1,0 +1,77 @@
+@let p = project();
+
+<article class="project-card group card !rounded-2xl overflow-hidden flex flex-col h-full hover:-translate-y-2 hover:border-accent/40"
+         [class.gradient-border]="p.featured">
+
+  <!-- Image -->
+  <div class="relative h-52 overflow-hidden bg-surface-2">
+    <img [src]="p.imageUrl" [alt]="p.title" loading="lazy"
+         class="w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+    <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent"></div>
+
+    <span class="absolute top-4 left-4 font-mono text-xs px-2.5 py-1 rounded-md bg-bg/70 backdrop-blur text-fg border border-line">
+      {{ number() }}
+    </span>
+
+    @if (p.featured) {
+      <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-gradient-brand text-white shadow-lg">
+        <i class="fa-solid fa-star text-[10px]"></i> Featured
+      </span>
+    }
+
+    <!-- Quick links on hover -->
+    @if (hasLinks()) {
+      <div class="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        @if (p.liveUrl) {
+          <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" aria-label="Live demo"
+             class="w-12 h-12 rounded-full bg-gradient-brand text-white flex items-center justify-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-lg">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        }
+        @if (p.githubUrl) {
+          <a [href]="p.githubUrl" target="_blank" rel="noopener noreferrer" aria-label="Source code"
+             class="w-12 h-12 rounded-full bg-surface text-fg border border-line flex items-center justify-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75 shadow-lg">
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Body -->
+  <div class="p-6 flex flex-col flex-1">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <h3 class="text-xl font-semibold group-hover:text-accent transition-colors">{{ p.title }}</h3>
+      <span class="shrink-0 text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded-md bg-surface-2 text-subtle border border-line">
+        {{ p.category }}
+      </span>
+    </div>
+    <p class="text-sm leading-relaxed mb-5 flex-1">{{ p.description }}</p>
+
+    <div class="flex flex-wrap gap-2 mb-5">
+      @for (tech of p.techStack; track tech) {
+        <span class="px-2.5 py-1 text-xs font-medium rounded-md text-accent bg-accent/10 border border-accent/20">
+          {{ tech }}
+        </span>
+      }
+    </div>
+
+    <div class="flex items-center gap-5 pt-4 border-t border-line text-sm font-semibold">
+      @if (p.liveUrl) {
+        <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" class="text-fg hover:text-accent transition-colors flex items-center gap-2">
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Live Demo
+        </a>
+      }
+      @if (p.githubUrl) {
+        <a [href]="p.githubUrl" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-fg transition-colors flex items-center gap-2">
+          <i class="fa-brands fa-github"></i> Source
+        </a>
+      }
+      @if (!hasLinks()) {
+        <span class="text-subtle flex items-center gap-2 font-medium">
+          <i class="fa-solid fa-lock text-xs"></i> Links coming soon
+        </span>
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,34 @@
+<section class="py-28 px-6 relative" id="projects">
+  <div class="max-w-6xl mx-auto">
+    <app-section-heading index="03" eyebrow="portfolio" title="Featured" highlight="Projects"
+      subtitle="A selection of things I've built — from social platforms to e-commerce apps." />
+
+    <!-- Filters -->
+    <div appReveal class="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Filter projects">
+      @for (f of filters; track f) {
+        <button type="button" role="tab" (click)="active.set(f)" [attr.aria-selected]="active() === f"
+                class="px-5 py-2 rounded-full text-sm font-medium border transition-all duration-300"
+                [class]="active() === f
+                  ? 'bg-gradient-brand text-white border-transparent shadow-lg'
+                  : 'bg-surface/60 text-muted border-line hover:text-fg hover:border-line-strong'">
+          {{ f }}
+          <span class="ml-1.5 text-xs opacity-70 font-mono">{{ count(f) }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (project of visible(); track project.title; let i = $index) {
+        <app-project-card class="animate-fade-up" [style.animation-delay.ms]="i * 70"
+                          [project]="project" [index]="i" />
+      }
+    </div>
+
+    <div appReveal class="mt-14 text-center">
+      <a [href]="githubUrl" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+        <i class="fa-brands fa-github"></i> See more on GitHub <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </div>
+</section>
