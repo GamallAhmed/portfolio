@@ -112,6 +112,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const PROJECTS: Project[] = [
+{
+  title: 'Taskly',
+  description: 'Modern task management SPA with Drag & Drop, Analytics dashboard, Dark Mode, and LocalStorage persistence.',
+  imageUrl: 'images/projects/taskly-linkedin.png',    
+  techStack: ['Angular 22', 'Tailwind v4', 'Signals', 'Chart.js', 'CDK'],
+  category: 'Angular',
+  liveUrl: 'https://taskly-gamal.vercel.app',
+  githubUrl: 'https://github.com/GamallAhmed/taskFlow',    
+  featured: true,
+},
   {
     title: 'Social Connect',
     description: 'Feature-rich social media SPA with real-time interactions, JWT auth, and Angular Signals.',
